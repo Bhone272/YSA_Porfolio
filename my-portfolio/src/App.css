@@ -1,0 +1,570 @@
+/* -----------------------------
+   Base
+------------------------------*/
+:root{
+  --bg:#ffffff;
+  --text:#0f0f0f;
+  --muted:#666;
+  --line:#d8d8d8;
+
+  --pink:#f07bb3;
+  --lav:#e9d9f6;
+  --softPink:#f7c3da;
+  --yellow:#f6e3a6;
+  --sky:#cfeefe;
+  --mint:#d7f7df;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button{font-family:inherit}
+
+.page{
+  min-height:100vh;
+}
+
+/* -----------------------------
+   Top nav
+------------------------------*/
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(244,244,244,.92);
+  backdrop-filter: blur(6px);
+}
+
+.nav{
+  display:flex;
+  justify-content:center;
+  gap:34px;
+  padding:18px 16px 10px;
+}
+
+.navLink{
+  border:0;
+  background:transparent;
+  font-size:18px;
+  cursor:pointer;
+  color:#111;
+  letter-spacing:.2px;
+}
+
+.navLink:hover{
+  text-decoration:underline;
+}
+
+/* -----------------------------
+   Layout helpers
+------------------------------*/
+.section{padding:34px 0 40px}
+.wrap{
+  width:min(1080px, 92vw);
+  margin:0 auto;
+}
+
+.secTitle{
+  font-size:34px;
+  font-weight:500;
+  margin:0 0 18px;
+}
+
+.bigTop{margin-top:10px}
+
+/* -----------------------------
+   About (matches your screenshot)
+------------------------------*/
+.aboutGrid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap:30px;
+  align-items:start;
+}
+
+.hello{
+  font-size:64px;
+  font-weight:600;
+  margin:56px 0 16px;
+}
+
+.headline{
+  font-size:36px;
+  font-weight:600;
+  margin:0 0 12px;
+  line-height:1.08;
+}
+
+.subtext{
+  margin:0;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.6;
+  max-width:360px;
+}
+
+.profileBlock{
+  margin-top:18px;
+}
+
+.profilePhotoWrap{
+  position:relative;
+  width:280px;
+  height:320px;
+  margin:0 auto;
+}
+
+.profilePhoto{
+  width:100%;
+  height:100%;
+}
+
+.pimg{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:6px;
+}
+
+.pimgLayer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  user-select:none;
+}
+
+.pimgPlaceholder{
+  filter: blur(18px);
+  transform: scale(1.06);
+  opacity:1;
+  transition: opacity 420ms ease;
+}
+.pimgPlaceholder.hide{opacity:0}
+
+.pimgFull{
+  opacity:0;
+  transform: scale(1.02);
+  transition: opacity 520ms ease, transform 720ms ease;
+}
+.pimgFull.show{
+  opacity:1;
+  transform: scale(1);
+}
+
+/* Bottom fade like your profile (soft blur/fade down) */
+.profileFade{
+  position:absolute;
+  left:-10%;
+  right:-10%;
+  bottom:-8px;
+  height:120px;
+  background: linear-gradient(to bottom, rgba(244,244,244,0), rgba(244,244,244,.88) 55%, rgba(244,244,244,1));
+  filter: blur(2px);
+  pointer-events:none;
+}
+
+.profileMeta{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  padding:14px 12px 0;
+}
+
+.nameLine{
+  font-size:32px;
+  font-weight:500;
+  line-height:1;
+  white-space:nowrap;
+}
+
+.metaRight{
+  text-align:right;
+  color:#111;
+  font-size:16px;
+}
+.metaText{margin-top:6px}
+
+/* Education row */
+.eduRow{
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  gap:28px;
+  align-items:center;
+  margin-top:36px;
+}
+
+.pieCard{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.pie {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: conic-gradient(#ef6bb2 0 58%, #f7c0dd 58% 100%);
+  position: relative;
+}
+
+/* common style for both labels */
+.pieTop,
+.pieBottom {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 500;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+/* Designer label position */
+.pieTop {
+  left: 30%;
+  top: 34%;
+}
+
+/* Developer label position (FIX) */
+.pieBottom { left: 65%; top: 66%; }
+
+
+.eduHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+.eduDate{
+  font-size:18px;
+}
+
+.eduLines{margin-top:6px}
+.eduBold{
+  font-size:18px;
+  margin:8px 0 0;
+}
+.eduRule{
+  height:2px;
+  width:100%;
+  background:rgba(240,123,179,.55);
+  margin:12px 0 10px;
+}
+.eduSmall{
+  font-size:18px;
+}
+
+/* Services */
+.serviceBlock{margin-top:32px}
+.serviceTitle{
+  font-size:34px;
+  font-weight:500;
+  margin:0 0 18px;
+}
+.serviceRow{
+  display:flex;
+  gap:26px;
+  margin-top:10px;
+}
+.pill{
+  width:190px;
+  height:72px;
+  border-radius:6px;
+  border:1px solid #e6e6e6;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:500;
+}
+.pillFill{
+  background:var(--pink);
+  color:#fff;
+  border-color:transparent;
+}
+
+/* -----------------------------
+   Skills section
+------------------------------*/
+.langList{margin-top:6px}
+.langRow{
+  display:grid;
+  grid-template-columns: 140px 1fr 70px;
+  gap:18px;
+  align-items:center;
+  margin:14px 0;
+}
+.langLabel{font-size:16px}
+.langValue{text-align:right; font-size:16px}
+.barTrack{
+  height:14px;
+  border-radius:999px;
+  background:#ead7e3;
+  overflow:hidden;
+}
+.barFill{
+  height:100%;
+  background:var(--pink);
+  border-radius:999px;
+}
+
+.softTitle{margin-top:46px}
+.softRow{
+  display:flex;
+  gap:46px;
+  align-items:center;
+  padding:8px 0 20px;
+}
+.softItem{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:18px;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--pink);
+}
+
+/* -----------------------------
+   Projects section
+------------------------------*/
+.projectsBox{
+  position:relative;
+  padding-top:10px;
+}
+
+.projectList{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.projectRow{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:6px;
+  display:grid;
+  grid-template-columns: 380px 1fr;
+  padding:0;
+  cursor:pointer;
+  text-align:left;
+  overflow:hidden;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.projectRow:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.rowLeft{
+  padding:22px 26px;
+  display:flex;
+  align-items:center;
+}
+.rowTitle{
+  font-size:22px;
+  font-weight:500;
+}
+.rowRight{
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+}
+.rowDesc{
+  color:#222;
+  font-size:14px;
+  line-height:1.4;
+  max-width:420px;
+}
+
+/* left color blocks like your design */
+.projectRow.lavender .rowLeft{background:var(--lav)}
+.projectRow.pink .rowLeft{background:var(--softPink)}
+.projectRow.yellow .rowLeft{background:var(--yellow)}
+.projectRow.sky .rowLeft{background:var(--sky)}
+.projectRow.mint .rowLeft{background:var(--mint)}
+
+/* Floating preview animation (the “click and show” effect) */
+.previewCard{
+  position:absolute;
+  z-index:10;
+  border-radius:6px;
+  background:#eaf6f4;
+  border:1px solid rgba(0,0,0,.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  overflow:hidden;
+
+  /* pop animation */
+  animation: popIn 260ms ease-out both;
+}
+@keyframes popIn{
+  from{opacity:0; transform: translateY(10px) scale(.96)}
+  to{opacity:1; transform: translateY(0) scale(1)}
+}
+
+.previewInner{
+  background:#dff3f0;
+  padding:14px 14px 12px;
+}
+
+.previewHeader{
+  text-align:center;
+  font-size:16px;
+  font-weight:600;
+  margin:4px 0 10px;
+}
+
+.previewMedia{
+  display:grid;
+  gap:10px;
+}
+
+.previewShot{
+  background:#fff;
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,.08);
+}
+.previewShot img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.previewTabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+  padding-bottom:4px;
+}
+.tab{
+  font-size:12px;
+  background:#fff;
+  border:1px solid rgba(0,0,0,.10);
+  padding:6px 10px;
+  border-radius:6px;
+  opacity:.9;
+}
+.tabActive{
+  background:#f8f8f8;
+  opacity:1;
+}
+
+/* -----------------------------
+   Contact section
+------------------------------*/
+.contactGrid3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:22px;
+  margin-top:18px;
+}
+
+.contactCard{
+  border-radius:4px;
+  height:90px;
+  display:flex;
+  align-items:center;
+  padding:0 22px;
+  gap:18px;
+  text-decoration:none;
+  color:#fff;
+}
+
+.icon{
+  font-size:28px;
+  font-weight:700;
+  width:36px;
+  display:flex;
+  justify-content:center;
+}
+
+.contactText{
+  font-size:22px;
+  font-weight:500;
+}
+
+.blue{background:#4b7fd6}
+.linked{background:#2f6fa4}
+.insta{
+  background: linear-gradient(90deg, #c25ad3, #f2b466);
+  color:#111;
+}
+
+.contactWide{
+  margin:18px 0 0;
+  border-radius:4px;
+  height:70px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:0 24px;
+  border:1px solid #e6e6e6;
+  background:#f8f6f3;
+}
+
+.mail{
+  background:#efece7;
+}
+
+.contactGrid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+  margin-top:18px;
+}
+
+.miniIcon{
+  width:38px;
+  height:38px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(0,0,0,.08);
+}
+
+.wideText{
+  font-size:22px;
+  font-weight:500;
+}
+
+.gray{background:#dedede}
+.dark{background:#6a6464; color:#fff; border-color:transparent}
+.red{background:#d55a4a; color:#fff; border-color:transparent}
+.bottom{margin-top:18px}
+
+.footer{
+  text-align:center;
+  color:#222;
+  padding:42px 0 10px;
+  line-height:1.8;
+}
+
+/* -----------------------------
+   Responsive
+------------------------------*/
+@media (max-width: 980px){
+  .aboutGrid{grid-template-columns:1fr}
+  .eduRow{grid-template-columns:1fr}
+  .serviceRow{flex-wrap:wrap}
+  .projectRow{grid-template-columns: 1fr}
+  .rowRight{border-top:1px solid var(--line)}
+  .contactGrid3{grid-template-columns:1fr}
+  .contactGrid2{grid-template-columns:1fr}
+}
